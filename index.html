@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c32">
+  <title>Noël Quiz — Le grand défi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Accueil Noël Quiz"><span>❄</span> NOËL QUIZ</a>
+    <span class="top-tag">LE GRAND DÉFI</span>
+  </header>
+
+  <main class="shell">
+    <section id="homeView" class="view active">
+      <div class="hero">
+        <div class="eyebrow">✨ ÉDITION SPÉCIALE ✨</div>
+        <h1>Le grand défi<br><span>de Noël</span></h1>
+        <p>100 questions, un chrono, des adversaires… Qui sera le champion de Noël ?</p>
+        <div class="home-actions">
+          <button id="showHost" class="btn btn-primary">Créer une partie <span>→</span></button>
+          <button id="showJoin" class="btn btn-secondary">Rejoindre une partie</button>
+        </div>
+        <div class="hero-decor" aria-hidden="true"><span>🎄</span><span>🎁</span><span>⭐</span></div>
+      </div>
+      <div class="feature-row">
+        <div>⏱️ <b>Chrono</b><small>Question par question</small></div>
+        <div>🏆 <b>Podium</b><small>Les 3 meilleurs joueurs</small></div>
+        <div>🎲 <b>Aléatoire</b><small>Sans répétition</small></div>
+      </div>
+    </section>
+
+    <section id="hostView" class="view panel">
+      <button class="back-link" data-back>← Accueil</button>
+      <div class="section-icon">🎅</div>
+      <h2>Créer une partie</h2>
+      <p class="muted">Choisis le nombre de questions et le temps accordé à chacune.</p>
+      <label for="hostName">Ton pseudonyme (hôte)</label>
+      <input id="hostName" maxlength="18" placeholder="Ex. Le Père Noël">
+      <div class="two-fields">
+        <div><label for="questionCount">Nombre de questions</label>
+          <select id="questionCount">
+            <option value="10">10 questions — rapide</option>
+            <option value="20">20 questions</option>
+            <option value="30">30 questions</option>
+            <option value="50">50 questions</option>
+            <option value="100" selected>100 questions — complet</option>
+          </select>
+        </div>
+        <div><label for="secondsPerQuestion">Chrono par question</label>
+          <select id="secondsPerQuestion">
+            <option value="10">10 secondes</option>
+            <option value="15" selected>15 secondes</option>
+            <option value="20">20 secondes</option>
+            <option value="30">30 secondes</option>
+          </select>
+        </div>
+      </div>
+      <button id="createRoom" class="btn btn-primary full">Créer le salon</button>
+      <p id="hostError" class="error" role="alert"></p>
+    </section>
+
+    <section id="joinView" class="view panel">
+      <button class="back-link" data-back>← Accueil</button>
+      <div class="section-icon">🧑‍🎄</div>
+      <h2>Rejoindre une partie</h2>
+      <p class="muted">Entre le code donné par l'hôte et ton pseudonyme.</p>
+      <label for="joinCode">Code de la partie</label>
+      <input id="joinCode" maxlength="6" placeholder="Ex. A7K2Q9" autocomplete="off">
+      <label for="playerName">Ton pseudonyme</label>
+      <input id="playerName" maxlength="18" placeholder="Ex. Flocon magique">
+      <button id="joinRoom" class="btn btn-primary full">Rejoindre le salon</button>
+      <p id="joinError" class="error" role="alert"></p>
+    </section>
+
+    <section id="lobbyView" class="view panel wide">
+      <div class="lobby-heading">
+        <div><div class="eyebrow">SALON D'ATTENTE</div><h2>La magie se prépare…</h2></div>
+        <div class="room-code"><small>CODE DE PARTIE</small><strong id="roomCode">------</strong><button id="copyCode" class="copy-btn">Copier</button></div>
+      </div>
+      <p class="muted" id="lobbySettings"></p>
+      <h3>Joueurs connectés <span id="playerCount" class="count">0</span></h3>
+      <div id="playerList" class="player-list"></div>
+      <p id="lobbyMessage" class="muted center">En attente des joueurs…</p>
+      <button id="startGame" class="btn btn-primary full hidden">Lancer la partie 🚀</button>
+      <p id="lobbyError" class="error" role="alert"></p>
+    </section>
+
+    <section id="gameView" class="view wide">
+      <div class="game-top">
+        <span class="room-pill">🎄 <b id="gameRoomCode">------</b></span>
+        <span id="questionProgress" class="muted">Question 1 / 100</span>
+        <span class="score-pill">⭐ <b id="myScore">0</b> pts</span>
+      </div>
+      <div class="timer-wrap"><div id="timerBar" class="timer-bar"></div></div>
+      <div class="question-card">
+        <div class="question-meta"><span id="questionCategory">TRADITIONS</span><span id="questionNumber">QUESTION 1</span></div>
+        <h2 id="questionText">La question apparaîtra ici…</h2>
+        <div id="answerGrid" class="answer-grid">
+          <button class="answer answer-a" data-answer="0"><span>A</span><b>Réponse A</b></button>
+          <button class="answer answer-b" data-answer="1"><span>B</span><b>Réponse B</b></button>
+          <button class="answer answer-c" data-answer="2"><span>C</span><b>Réponse C</b></button>
+          <button class="answer answer-d" data-answer="3"><span>D</span><b>Réponse D</b></button>
+        </div>
+        <div id="answerFeedback" class="feedback" aria-live="polite"></div>
+      </div>
+      <div class="below-game">
+        <span id="gameStatus" class="muted">Choisis ta réponse !</span>
+        <span id="answeredCount" class="muted">0 réponse(s)</span>
+      </div>
+      <div id="hostControls" class="host-controls hidden">
+        <button id="revealNow" class="btn btn-secondary">Révéler maintenant</button>
+        <button id="nextQuestion" class="btn btn-primary hidden">Question suivante →</button>
+      </div>
+    </section>
+
+    <section id="resultsView" class="view panel wide">
+      <div class="section-icon">🏆</div>
+      <div class="eyebrow">FIN DE LA PARTIE</div>
+      <h2>Le podium de Noël !</h2>
+      <p class="muted">Bravo à tous les participants !</p>
+      <div id="podium" class="podium"></div>
+      <h3>Classement complet</h3>
+      <div id="finalRanking" class="ranking"></div>
+      <button id="restartGame" class="btn btn-primary full">Recommencer une partie</button>
+      <button id="backHome" class="btn btn-secondary full">Retour à l'accueil</button>
+    </section>
+  </main>
+
+  <footer>Fait avec ☃️ et un peu de magie de Noël</footer>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
